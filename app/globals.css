@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   MATFLOW design tokens
+   Ink (neutrals) · Flow (primary cobalt) · Gold (prestige) · Ember (energy)
+   Academies override --academy-primary / --academy-accent with their brand.
+   ========================================================================== */
+
+@theme {
+  --color-ink-50: #f6f7fa;
+  --color-ink-100: #e9ebf1;
+  --color-ink-200: #d2d6e0;
+  --color-ink-300: #a9b0c2;
+  --color-ink-400: #7d869c;
+  --color-ink-500: #565e73;
+  --color-ink-600: #363c4d;
+  --color-ink-700: #252a37;
+  --color-ink-800: #191d27;
+  --color-ink-850: #13161e;
+  --color-ink-900: #0e1016;
+  --color-ink-950: #08090d;
+
+  --color-flow-50: #eef2ff;
+  --color-flow-100: #dce3ff;
+  --color-flow-200: #b9c7ff;
+  --color-flow-300: #8da2ff;
+  --color-flow-400: #5e77ff;
+  --color-flow-500: #3355ff;
+  --color-flow-600: #2440e6;
+  --color-flow-700: #1c32b8;
+  --color-flow-800: #1a2b8f;
+  --color-flow-900: #172670;
+
+  --color-gold-300: #f8d27f;
+  --color-gold-400: #f2b33d;
+  --color-gold-500: #db9a1e;
+  --color-gold-600: #b07812;
+
+  --color-ember-400: #ff7a57;
+  --color-ember-500: #ff5a36;
+  --color-ember-600: #e5401c;
+
+  --color-success: #16a36a;
+  --color-warning: #e79a11;
+  --color-danger: #e5484d;
+
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.4s ease both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --academy-primary: #3355ff;
+  --academy-accent: #f2b33d;
+
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --line: #e3e6ed;
+  --line-strong: #cfd4de;
+  --fg: #0e1016;
+  --muted: #5b6377;
+  --subtle: #8a92a6;
+  --ring: color-mix(in oklab, var(--academy-primary) 45%, transparent);
+  --shadow: 0 1px 2px rgb(14 16 22 / 0.04), 0 4px 16px -4px rgb(14 16 22 / 0.08);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #08090d;
+    --surface: #0f1117;
+    --surface-2: #161922;
+    --line: #232836;
+    --line-strong: #323849;
+    --fg: #eceef3;
+    --muted: #8e97ad;
+    --subtle: #6b7388;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--academy-primary);
+  --color-accent: var(--academy-accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --shadow-card: var(--shadow);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in oklab, var(--academy-primary) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Data table baseline used across the app */
+.mf-table {
+  @apply w-full text-sm;
+}
+.mf-table th {
+  @apply px-4 py-2.5 text-left text-xs font-medium tracking-wide text-muted uppercase;
+}
+.mf-table td {
+  @apply border-t border-line px-4 py-3 align-middle;
+}
+.mf-table tbody tr {
+  @apply transition-colors hover:bg-surface-2/60;
+}
+
+.mf-skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--line) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
