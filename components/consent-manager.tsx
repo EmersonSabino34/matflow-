@@ -8,6 +8,7 @@ import { FormMessage, Input, StatefulForm, SubmitButton } from "@/components/ui/
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+
 export interface ConsentState {
   granted: boolean;
   at: string;
