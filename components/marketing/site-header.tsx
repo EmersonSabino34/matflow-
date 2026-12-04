@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 
-
 export function SiteHeader() {
   
   return (
