@@ -4,8 +4,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export function SiteHeader() {
   
-  return (
-    
+  return ( 
     <header className="sticky top-0 z-30 border-b border-white/5 bg-ink-950/80 text-white backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3.5">
         <Link href="/"><Logo tone="light" size={28} /></Link>
